@@ -1,24 +1,55 @@
+"use client";
+
 import Image from "next/image";
-import { TMDBMovieDetails } from "@/types/tmdb";
+import Link from "next/link";
+import { useState } from "react";
+import {
+  TMDBContentDetails,
+  isMovieDetails,
+  getDetailsTitle,
+  getDetailsDate,
+  getDetailsWatchHref,
+} from "@/types/tmdb";
 import { getBackdropUrl, formatRuntime } from "@/lib/tmdb";
 
 interface HeroBannerProps {
-  movie: TMDBMovieDetails;
+  content: TMDBContentDetails;
 }
 
-export default function HeroBanner({ movie }: HeroBannerProps) {
-  const year = movie.release_date
-    ? new Date(movie.release_date).getFullYear()
-    : "";
-  const matchScore = Math.round(movie.vote_average * 10);
+export default function HeroBanner({ content }: HeroBannerProps) {
+  const [isMuted, setIsMuted] = useState(true);
+
+  const title = getDetailsTitle(content);
+  const dateStr = getDetailsDate(content);
+  const year = dateStr ? new Date(dateStr).getFullYear() : "";
+  const matchScore = Math.round(content.vote_average * 10);
+  const watchHref = getDetailsWatchHref(content);
+
+  // Age rating
+  const ageRating = content.adult ? "18+" : "13+";
+
+  // Genre labels
+  const genreString = content.genres
+    ?.slice(0, 3)
+    .map((g) => g.name)
+    .join(" \u2022 ");
+
+  // Runtime display: movie has runtime, TV has episode_run_time array
+  const runtimeDisplay = isMovieDetails(content)
+    ? content.runtime > 0
+      ? formatRuntime(content.runtime)
+      : ""
+    : content.number_of_seasons > 0
+      ? `${content.number_of_seasons} Season${content.number_of_seasons > 1 ? "s" : ""}`
+      : "";
 
   return (
-    <section className="relative w-full h-[85vh] min-h-[600px]">
+    <section className="relative w-full h-[85vh] min-h-150">
       {/* Backdrop Image */}
-      {movie.backdrop_path && (
+      {content.backdrop_path && (
         <Image
-          src={getBackdropUrl(movie.backdrop_path, "original")}
-          alt={movie.title}
+          src={getBackdropUrl(content.backdrop_path, "original")}
+          alt={title}
           fill
           className="object-cover object-center"
           priority
@@ -30,35 +61,97 @@ export default function HeroBanner({ movie }: HeroBannerProps) {
       <div className="absolute inset-0 hero-gradient" />
       <div className="absolute inset-0 hero-gradient-right" />
 
+      {/* Age Rating badge - right side */}
+      <div className="absolute right-0 bottom-36 md:bottom-44 flex items-center gap-3">
+        {/* Mute / Unmute button */}
+        <button
+          onClick={() => setIsMuted(!isMuted)}
+          className="w-10 h-10 rounded-full border-2 border-gray-400 flex items-center justify-center hover:border-white transition-colors bg-black/30"
+          aria-label={isMuted ? "Unmute" : "Mute"}
+          title={isMuted ? "Unmute" : "Mute"}
+        >
+          {isMuted ? (
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              strokeWidth={2}
+              stroke="white"
+              className="w-5 h-5"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M17.25 9.75 19.5 12m0 0 2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25m-10.5-6l4.72-4.72a.75.75 0 0 1 1.28.53v15.88a.75.75 0 0 1-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.009 9.009 0 0 1 2.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75Z"
+              />
+            </svg>
+          ) : (
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              strokeWidth={2}
+              stroke="white"
+              className="w-5 h-5"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M19.114 5.636a9 9 0 0 1 0 12.728M16.463 8.288a5.25 5.25 0 0 1 0 7.424M6.75 8.25l4.72-4.72a.75.75 0 0 1 1.28.53v15.88a.75.75 0 0 1-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.009 9.009 0 0 1 2.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75Z"
+              />
+            </svg>
+          )}
+        </button>
+
+        {/* Age rating badge */}
+        <div className="bg-black/60 border-l-2 border-white/70 px-3 py-1.5 text-white text-sm font-medium">
+          {ageRating}
+        </div>
+      </div>
+
       {/* Content */}
       <div className="absolute bottom-0 left-0 right-0 px-6 md:px-12 pb-24 md:pb-32">
         {/* Meta info */}
-        <div className="flex items-center gap-3 mb-4 text-sm">
+        <div className="flex items-center gap-3 mb-4 text-sm flex-wrap">
           <span className="text-green-500 font-bold">{matchScore}% Match</span>
           <span className="text-white">{year}</span>
-          {movie.runtime > 0 && (
+          {runtimeDisplay && (
             <>
               <span className="border border-gray-400 text-gray-300 text-xs px-1.5 py-0.5 rounded">
-                4K Ultra HD
+                {isMovieDetails(content) ? "4K Ultra HD" : "Series"}
               </span>
-              <span className="text-white">{formatRuntime(movie.runtime)}</span>
+              <span className="text-white">{runtimeDisplay}</span>
             </>
           )}
+          {/* Age rating inline */}
+          <span className="border border-gray-400 text-gray-300 text-xs px-1.5 py-0.5 rounded">
+            {ageRating}
+          </span>
         </div>
 
         {/* Title */}
-        <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold text-white uppercase tracking-tight leading-none mb-5 max-w-2xl">
-          {movie.title}
+        <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold text-white uppercase tracking-tight leading-none mb-4 max-w-2xl">
+          {title}
         </h1>
+
+        {/* Genre tags */}
+        {genreString && (
+          <p className="text-gray-300 text-sm md:text-base mb-4 font-medium">
+            {genreString}
+          </p>
+        )}
 
         {/* Overview */}
         <p className="text-gray-200 text-sm md:text-base max-w-lg mb-6 leading-relaxed line-clamp-3">
-          {movie.overview}
+          {content.overview}
         </p>
 
         {/* Buttons */}
         <div className="flex items-center gap-3">
-          <button className="flex items-center gap-2 bg-white text-black font-bold px-6 py-2.5 rounded text-sm md:text-base hover:bg-gray-200 transition-colors">
+          <Link
+            href={watchHref}
+            className="flex items-center gap-2 bg-white text-black font-bold px-6 py-2.5 rounded text-sm md:text-base hover:bg-gray-200 transition-colors"
+          >
             <svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 24 24"
@@ -72,7 +165,7 @@ export default function HeroBanner({ movie }: HeroBannerProps) {
               />
             </svg>
             Play
-          </button>
+          </Link>
           <button className="flex items-center gap-2 bg-gray-500/60 text-white font-bold px-6 py-2.5 rounded text-sm md:text-base hover:bg-gray-500/40 transition-colors">
             <svg
               xmlns="http://www.w3.org/2000/svg"

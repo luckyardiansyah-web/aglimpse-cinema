@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function Navbar() {
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 md:px-12 py-3 bg-gradient-to-b from-black/80 to-transparent">
+    <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 md:px-12 py-3 bg-linear-to-b from-black/80 to-transparent">
       {/* Left: Logo + Nav Links */}
       <div className="flex items-center gap-8">
         {/* Logo */}
@@ -26,7 +26,7 @@ export default function Navbar() {
             Home
           </Link>
           <Link
-            href="#"
+            href="/tv"
             className="text-gray-300 text-sm hover:text-white transition-colors"
           >
             TV Shows
@@ -55,7 +55,7 @@ export default function Navbar() {
       {/* Right: Icons */}
       <div className="flex items-center gap-5">
         {/* Search */}
-        <button className="text-white hover:text-gray-300 transition-colors">
+        <button className="text-white hover:text-gray-300 transition-colors" aria-label="Search" title="Search">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             fill="none"
@@ -73,7 +73,7 @@ export default function Navbar() {
         </button>
 
         {/* Bell / Notifications */}
-        <button className="text-white hover:text-gray-300 transition-colors">
+        <button className="text-white hover:text-gray-300 transition-colors" aria-label="Notifications" title="Notifications">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             fill="none"
