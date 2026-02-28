@@ -32,7 +32,7 @@ export default function ContentRow({ title, items }: ContentRowProps) {
   };
 
   return (
-    <section className="px-6 md:px-12 py-6 group/row">
+    <section className="px-8 md:px-16 lg:px-24 xl:px-32 2xl:px-40 py-6 group/row">
       <h2 className="text-white text-lg md:text-xl font-bold mb-4">{title}</h2>
       <div className="relative">
         {/* Left Arrow */}

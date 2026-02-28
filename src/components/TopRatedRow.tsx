@@ -34,7 +34,7 @@ export default function TopRatedRow({ title, items }: TopRatedRowProps) {
   };
 
   return (
-    <section className="px-6 md:px-12 py-6 group/row">
+    <section className="px-8 md:px-16 lg:px-24 xl:px-32 2xl:px-40 py-6 group/row">
       <h2 className="text-white text-lg md:text-xl font-bold mb-4">{title}</h2>
       <div className="relative">
         {/* Left Arrow */}
@@ -102,10 +102,7 @@ export default function TopRatedRow({ title, items }: TopRatedRowProps) {
               >
                 {/* Large number */}
                 <span
-                  className="text-[80px] md:text-[120px] font-black leading-none text-transparent select-none"
-                  style={{
-                    WebkitTextStroke: "2px rgba(255,255,255,0.3)",
-                  }}
+                  className="text-[80px] md:text-[120px] font-black leading-none text-transparent select-none text-stroke-subtle"
                 >
                   {index + 1}
                 </span>

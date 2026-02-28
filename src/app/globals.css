@@ -70,8 +70,8 @@ body {
 /* Glass panel for settings */
 .glass-panel {
   background: rgba(30, 30, 30, 0.85);
-  backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
@@ -140,4 +140,9 @@ body {
   border-radius: 50%;
   background: white;
   margin-top: -4px;
+}
+
+/* Top rated row number stroke */
+.text-stroke-subtle {
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.3);
 }

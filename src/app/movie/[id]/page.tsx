@@ -82,7 +82,7 @@ export default async function MoviePage({ params }: MoviePageProps) {
         <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-transparent to-transparent" />
 
         {/* Content over hero */}
-        <div className="absolute bottom-0 left-0 right-0 px-6 md:px-12 pb-12">
+        <div className="absolute bottom-0 left-0 right-0 px-8 md:px-16 lg:px-24 xl:px-32 2xl:px-40 pb-12">
           {/* Title */}
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-4 max-w-3xl">
             {movie.title}
@@ -195,7 +195,7 @@ export default async function MoviePage({ params }: MoviePageProps) {
 
       {/* Collection Info */}
       {movie.belongs_to_collection && (
-        <section className="px-6 md:px-12 py-6">
+        <section className="px-8 md:px-16 lg:px-24 xl:px-32 2xl:px-40 py-6">
           <div className="flex items-center gap-4 bg-gray-900/50 rounded-lg p-4">
             {movie.belongs_to_collection.poster_path && (
               <div className="relative shrink-0 w-16 aspect-2/3 rounded overflow-hidden">
@@ -220,7 +220,7 @@ export default async function MoviePage({ params }: MoviePageProps) {
 
       {/* Top Cast Section */}
       {topCast.length > 0 && (
-        <section className="px-6 md:px-12 py-10">
+        <section className="px-8 md:px-16 lg:px-24 xl:px-32 2xl:px-40 py-10">
           <h2 className="text-white text-xl md:text-2xl font-bold mb-6">
             Top Cast
           </h2>
@@ -275,7 +275,7 @@ export default async function MoviePage({ params }: MoviePageProps) {
 
       {/* More Like This Section */}
       {similarMovies.length > 0 && (
-        <section className="px-6 md:px-12 py-10">
+        <section className="px-8 md:px-16 lg:px-24 xl:px-32 2xl:px-40 py-10">
           <h2 className="text-white text-xl md:text-2xl font-bold mb-6">
             More Like This
           </h2>

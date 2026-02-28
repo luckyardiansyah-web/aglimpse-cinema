@@ -22,7 +22,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="px-6 md:px-12 pt-12 pb-8 mt-8">
+    <footer className="px-8 md:px-16 lg:px-24 xl:px-32 2xl:px-40 pt-12 pb-8 mt-8">
       {/* Social Icons */}
       <div className="flex items-center gap-4 mb-8">
         <a href="#" className="text-gray-400 hover:text-white transition-colors" aria-label="Instagram">

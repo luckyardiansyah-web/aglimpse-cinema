@@ -98,7 +98,7 @@ export default async function TVPage({ params }: TVPageProps) {
         <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-transparent to-transparent" />
 
         {/* Content over hero */}
-        <div className="absolute bottom-0 left-0 right-0 px-6 md:px-12 pb-12">
+        <div className="absolute bottom-0 left-0 right-0 px-8 md:px-16 lg:px-24 xl:px-32 2xl:px-40 pb-12">
           {/* Title */}
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-4 max-w-3xl">
             {show.name}
@@ -201,7 +201,7 @@ export default async function TVPage({ params }: TVPageProps) {
 
       {/* Seasons Overview */}
       {show.seasons && show.seasons.length > 0 && (
-        <section className="px-6 md:px-12 py-10">
+        <section className="px-8 md:px-16 lg:px-24 xl:px-32 2xl:px-40 py-10">
           <h2 className="text-white text-xl md:text-2xl font-bold mb-6">
             Seasons
           </h2>
@@ -246,7 +246,7 @@ export default async function TVPage({ params }: TVPageProps) {
 
       {/* Episodes (Season 1) */}
       {seasonDetails && seasonDetails.episodes.length > 0 && (
-        <section className="px-6 md:px-12 py-10">
+        <section className="px-8 md:px-16 lg:px-24 xl:px-32 2xl:px-40 py-10">
           <h2 className="text-white text-xl md:text-2xl font-bold mb-6">
             Episodes - Season 1
           </h2>
@@ -316,7 +316,7 @@ export default async function TVPage({ params }: TVPageProps) {
 
       {/* Created By */}
       {show.created_by && show.created_by.length > 0 && (
-        <section className="px-6 md:px-12 py-6">
+        <section className="px-8 md:px-16 lg:px-24 xl:px-32 2xl:px-40 py-6">
           <p className="text-gray-400 text-sm">
             <span className="text-gray-500">Created by: </span>
             <span className="text-white">
@@ -328,7 +328,7 @@ export default async function TVPage({ params }: TVPageProps) {
 
       {/* Top Cast Section */}
       {topCast.length > 0 && (
-        <section className="px-6 md:px-12 py-10">
+        <section className="px-8 md:px-16 lg:px-24 xl:px-32 2xl:px-40 py-10">
           <h2 className="text-white text-xl md:text-2xl font-bold mb-6">
             Top Cast
           </h2>
@@ -380,7 +380,7 @@ export default async function TVPage({ params }: TVPageProps) {
 
       {/* Networks */}
       {show.networks && show.networks.length > 0 && (
-        <section className="px-6 md:px-12 py-6">
+        <section className="px-8 md:px-16 lg:px-24 xl:px-32 2xl:px-40 py-6">
           <p className="text-gray-400 text-sm">
             <span className="text-gray-500">Available on: </span>
             <span className="text-white">
@@ -392,7 +392,7 @@ export default async function TVPage({ params }: TVPageProps) {
 
       {/* More Like This Section */}
       {similarShows.length > 0 && (
-        <section className="px-6 md:px-12 py-10">
+        <section className="px-8 md:px-16 lg:px-24 xl:px-32 2xl:px-40 py-10">
           <h2 className="text-white text-xl md:text-2xl font-bold mb-6">
             More Like This
           </h2>

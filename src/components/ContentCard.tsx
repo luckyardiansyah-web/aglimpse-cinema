@@ -20,10 +20,7 @@ export default function ContentCard({ content }: ContentCardProps) {
   const watchHref = getContentWatchHref(content);
 
   return (
-    <Link
-      href={detailHref}
-      className="shrink-0 w-30 md:w-37.5 cursor-pointer group relative block"
-    >
+    <div className="shrink-0 w-30 md:w-37.5 group relative block">
       <div className="relative aspect-2/3 rounded overflow-hidden">
         <Image
           src={getImageUrl(content.poster_path, "w300")}
@@ -33,10 +30,13 @@ export default function ContentCard({ content }: ContentCardProps) {
           sizes="(max-width: 768px) 120px, 150px"
         />
 
+        {/* Main link overlay */}
+        <Link href={detailHref} className="absolute inset-0 z-10" aria-label={title} />
+
         {/* Hover overlay with action buttons */}
-        <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex flex-col justify-end p-2">
+        <div className="absolute inset-0 z-20 bg-linear-to-t from-black/90 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex flex-col justify-end p-2 pointer-events-none">
           {/* Action buttons row */}
-          <div className="flex items-center justify-center gap-1.5 mb-1.5">
+          <div className="flex items-center justify-center gap-1.5 mb-1.5 pointer-events-auto">
             {/* Play */}
             <Link
               href={watchHref}
@@ -135,6 +135,6 @@ export default function ContentCard({ content }: ContentCardProps) {
           </p>
         </div>
       </div>
-    </Link>
+    </div>
   );
 }

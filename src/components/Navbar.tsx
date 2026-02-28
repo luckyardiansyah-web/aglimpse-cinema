@@ -1,68 +1,70 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 export default function Navbar() {
+  const pathname = usePathname();
+
+  const navLinks = [
+    { name: "Home", href: "/" },
+    { name: "TV Shows", href: "/tv" },
+    { name: "Movies", href: "/movies" },
+    { name: "New & Popular", href: "/new" },
+    { name: "My List", href: "/my-list" },
+  ];
+
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 md:px-12 py-3 bg-linear-to-b from-black/80 to-transparent">
+    <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-8 md:px-16 lg:px-24 xl:px-32 2xl:px-40 py-4 bg-linear-to-b from-black/80 to-transparent">
       {/* Left: Logo + Nav Links */}
-      <div className="flex items-center gap-8">
+      <div className="flex items-center gap-10">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2">
-          <div className="flex gap-0.5">
-            <div className="w-1.5 h-5 bg-red-600 rounded-sm" />
-            <div className="w-1.5 h-5 bg-red-600 rounded-sm" />
-            <div className="w-1.5 h-5 bg-red-600 rounded-sm" />
+        <Link href="/" className="flex items-center gap-2 group">
+          <div className="flex gap-0.5 transform group-hover:scale-110 transition-transform duration-300">
+            <div className="w-1.5 h-6 bg-red-600 rounded-sm" />
+            <div className="w-1.5 h-6 bg-red-600 rounded-sm" />
+            <div className="w-1.5 h-6 bg-red-600 rounded-sm" />
           </div>
-          <span className="text-white text-xl font-bold tracking-tight">
+          <span className="text-white text-2xl font-bold tracking-tight">
             aglimpse
           </span>
         </Link>
 
         {/* Nav Links */}
-        <div className="hidden md:flex items-center gap-6">
-          <Link
-            href="/"
-            className="text-white text-sm font-medium hover:text-gray-300 transition-colors"
-          >
-            Home
-          </Link>
-          <Link
-            href="/tv"
-            className="text-gray-300 text-sm hover:text-white transition-colors"
-          >
-            TV Shows
-          </Link>
-          <Link
-            href="#"
-            className="text-gray-300 text-sm hover:text-white transition-colors"
-          >
-            Movies
-          </Link>
-          <Link
-            href="#"
-            className="text-gray-300 text-sm hover:text-white transition-colors"
-          >
-            New & Popular
-          </Link>
-          <Link
-            href="#"
-            className="text-gray-300 text-sm hover:text-white transition-colors"
-          >
-            My List
-          </Link>
+        <div className="hidden md:flex items-center gap-2 bg-white/5 backdrop-blur-md px-2 py-1.5 rounded-full border border-white/10">
+          {navLinks.map((link) => {
+            const isActive = pathname === link.href;
+            return (
+              <Link
+                key={link.name}
+                href={link.href}
+                className={`relative px-4 py-2 rounded-full text-base font-medium transition-all duration-300 hover:scale-105 ${isActive
+                    ? "text-white bg-white/20 shadow-sm"
+                    : "text-gray-300 hover:text-white hover:bg-white/10"
+                  }`}
+              >
+                {link.name}
+              </Link>
+            );
+          })}
         </div>
       </div>
 
       {/* Right: Icons */}
-      <div className="flex items-center gap-5">
+      <div className="flex items-center gap-6">
         {/* Search */}
-        <button className="text-white hover:text-gray-300 transition-colors" aria-label="Search" title="Search">
+        <button
+          className="text-white hover:text-gray-300 transition-transform duration-300 hover:scale-110"
+          aria-label="Search"
+          title="Search"
+        >
           <svg
             xmlns="http://www.w3.org/2000/svg"
             fill="none"
             viewBox="0 0 24 24"
             strokeWidth={2}
             stroke="currentColor"
-            className="w-5 h-5"
+            className="w-6 h-6"
           >
             <path
               strokeLinecap="round"
@@ -73,14 +75,18 @@ export default function Navbar() {
         </button>
 
         {/* Bell / Notifications */}
-        <button className="text-white hover:text-gray-300 transition-colors" aria-label="Notifications" title="Notifications">
+        <button
+          className="text-white hover:text-gray-300 transition-transform duration-300 hover:scale-110"
+          aria-label="Notifications"
+          title="Notifications"
+        >
           <svg
             xmlns="http://www.w3.org/2000/svg"
             fill="none"
             viewBox="0 0 24 24"
             strokeWidth={2}
             stroke="currentColor"
-            className="w-5 h-5"
+            className="w-6 h-6"
           >
             <path
               strokeLinecap="round"
@@ -91,15 +97,15 @@ export default function Navbar() {
         </button>
 
         {/* Avatar */}
-        <div className="flex items-center gap-1 cursor-pointer">
-          <div className="w-8 h-8 rounded bg-blue-600 flex items-center justify-center">
+        <div className="flex items-center gap-1.5 cursor-pointer group">
+          <div className="w-10 h-10 rounded-full bg-linear-to-tr from-blue-600 to-purple-600 flex items-center justify-center shadow-lg transform group-hover:scale-105 transition-all duration-300 border border-white/20">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               fill="none"
               viewBox="0 0 24 24"
               strokeWidth={2}
               stroke="currentColor"
-              className="w-5 h-5 text-white"
+              className="w-6 h-6 text-white"
             >
               <path
                 strokeLinecap="round"
@@ -112,9 +118,9 @@ export default function Navbar() {
             xmlns="http://www.w3.org/2000/svg"
             fill="none"
             viewBox="0 0 24 24"
-            strokeWidth={2}
+            strokeWidth={2.5}
             stroke="currentColor"
-            className="w-4 h-4 text-white"
+            className="w-4 h-4 text-white transform group-hover:translate-y-0.5 transition-transform duration-300"
           >
             <path
               strokeLinecap="round"

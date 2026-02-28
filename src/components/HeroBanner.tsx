@@ -51,7 +51,7 @@ export default function HeroBanner({ content }: HeroBannerProps) {
           src={getBackdropUrl(content.backdrop_path, "original")}
           alt={title}
           fill
-          className="object-cover object-center"
+          className="object-cover object-[center_top] md:object-[85%_top] "
           priority
           quality={90}
         />
@@ -110,7 +110,7 @@ export default function HeroBanner({ content }: HeroBannerProps) {
       </div>
 
       {/* Content */}
-      <div className="absolute bottom-0 left-0 right-0 px-6 md:px-12 pb-24 md:pb-32">
+      <div className="absolute -bottom-16 md:-bottom-16 left-0 right-0 px-8 md:px-16 lg:px-24 xl:px-32 2xl:px-40 pb-24 md:pb-32">
         {/* Meta info */}
         <div className="flex items-center gap-3 mb-4 text-sm flex-wrap">
           <span className="text-green-500 font-bold">{matchScore}% Match</span>
@@ -130,7 +130,14 @@ export default function HeroBanner({ content }: HeroBannerProps) {
         </div>
 
         {/* Title */}
-        <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold text-white uppercase tracking-tight leading-none mb-4 max-w-2xl">
+        <h1
+          className={`font-extrabold text-white uppercase tracking-tight leading-none mb-4 max-w-4xl ${title.length > 30
+            ? "text-4xl md:text-5xl lg:text-6xl xl:text-7xl"
+            : title.length > 20
+              ? "text-5xl md:text-6xl lg:text-7xl xl:text-8xl"
+              : "text-5xl md:text-7xl lg:text-8xl xl:text-9xl"
+            }`}
+        >
           {title}
         </h1>
 
@@ -142,7 +149,7 @@ export default function HeroBanner({ content }: HeroBannerProps) {
         )}
 
         {/* Overview */}
-        <p className="text-gray-200 text-sm md:text-base max-w-lg mb-6 leading-relaxed line-clamp-3">
+        <p className="text-gray-200 text-base md:text-lg lg:text-xl max-w-2xl mb-2 leading-relaxed line-clamp-3 drop-shadow-md">
           {content.overview}
         </p>
 

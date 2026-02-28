@@ -20,7 +20,7 @@ interface GenreFilterProps {
 
 export default function GenreFilter({ selected = "All", onSelect }: GenreFilterProps) {
   return (
-    <div className="px-6 md:px-12 pt-20 pb-2">
+    <div className="px-8 md:px-16 lg:px-24 xl:px-32 2xl:px-40 pt-20 pb-2">
       <div className="flex gap-2 overflow-x-auto scrollbar-hide pb-2">
         {genres.map((genre) => (
           <button
